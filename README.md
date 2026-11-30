@@ -1,15 +1,15 @@
-# Memento Mori API
+# Memento Mori ⏳
 
-A small FastAPI service that estimates how many weeks remain in a person's expected lifespan and what percentage of that lifespan has elapsed.
+**Memento Mori (*"remember that you must die"*) is a tiny self-hosted API** that answers one uncomfortable question: how many weeks remain in a person's expected lifespan, and what percentage of it has elapsed. Send a birthday and a life expectancy, get back `weeks_left` and `percentage_lived` — sized to sit behind a dashboard widget (see the [Glance](https://github.com/glanceapp/glance) integration below).
 
-## Features
+## ✨ Features
 
 - `POST /life-stats` endpoint with validated request and response models.
 - Timezone-aware date calculations. The service reads `TZ` and defaults to `Europe/Berlin` if it is unset or invalid.
 - FastAPI's automatically generated interactive docs at `http://localhost:8000/docs` and OpenAPI schema at `http://localhost:8000/openapi.json` when the service is running.
 - Docker image and Docker Compose examples.
 
-## Run locally
+## 🛠️ Run locally
 
 Requires Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
 
@@ -24,7 +24,7 @@ The API is available at <http://localhost:8000>. Set `TZ` to use a different tim
 TZ=America/New_York uv run uvicorn memento_mori_api.main:app --reload
 ```
 
-## API
+## 📥 API
 
 ### `POST /life-stats`
 
@@ -60,7 +60,7 @@ curl --request POST http://localhost:8000/life-stats \
 
 FastAPI returns `422 Unprocessable Entity` if the request does not match the expected schema. Open <http://localhost:8000/docs> for the interactive API explorer.
 
-## Run with Docker
+## 🐳 Run with Docker
 
 Build and run the image locally:
 
@@ -71,7 +71,7 @@ docker run --rm -p 8000:8000 -e TZ=Europe/Berlin memento-mori-api:local
 
 The container uses `uv` to sync the locked project dependencies and start Uvicorn.
 
-## Run with Docker Compose
+## 🐳 Run with Docker Compose
 
 The included `docker-compose.yaml` runs the GHCR image `ghcr.io/divin/memento-mori:latest`:
 
@@ -93,7 +93,7 @@ docker compose logs -f memento-mori-api
 docker compose down
 ```
 
-## Glance dashboard
+## 📊 Glance dashboard
 
 This API can be displayed in a [Glance](https://github.com/glanceapp/glance) dashboard using its `custom-api` widget:
 
@@ -122,6 +122,10 @@ Example widget configuration:
 
 The example uses the Compose service name `memento-mori-api` as the hostname. Glance must be able to reach the API over the network; use the API's service name or network alias in the URL for your deployment.
 
-## Calculation notes
+## 📐 Calculation notes
 
 The service estimates age using 365.25 days per year and converts life expectancy to weeks using 52.1775 weeks per year. These are approximations, not a prediction of an individual's lifespan.
+
+## 📄 License
+
+Licensed under the GNU Affero General Public License v3.0 — see [LICENSE](LICENSE).
