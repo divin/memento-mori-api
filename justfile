@@ -19,3 +19,11 @@ check:
     uv run ruff format --check .
     uv run ruff check --extend-ignore I .
     uv run ruff check --select I .
+
+# Run the test suite.
+test:
+    uv run pytest tests -q
+
+# Run the service locally in developer mode.
+run:
+    uv run uvicorn memento_mori_api.main:app --reload
